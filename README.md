@@ -1,10 +1,10 @@
-> **Frida 17 compatibility (community contribution)** — this `frida-17` branch ports the
-> `frida-mono-api` runtime detection to Frida 17.x's new `Module` API. The original code
-> calls `Module.findExportByName(...)`, which was removed in Frida 17.0.0 (May 2025).
-> Submitted as a small contribution to the GoSecure tooling that powers
-> [frida-xamarin-unpin](https://github.com/GoSecure/frida-xamarin-unpin). See the upstream
-> [Frida 17.0.0 release notes](https://frida.re/news/2025/05/17/frida-17-0-0-released/) for
-> the full migration guide.
+# Frida 17 Compatibility Fork
+
+This branch (`frida-17`) is a community fork of [`freehuntx/frida-mono-api`](https://github.com/freehuntx/frida-mono-api) (and the [`extra` branch maintained by GoSecure](https://github.com/GoSecure/frida-mono-api/tree/extra)), updated to work with the [Module API changes introduced in Frida 17.0.0 (May 2025)](https://frida.re/news/2025/05/17/frida-17-0-0-released/). The original code calls `Module.findExportByName(...)` and other static `Module.*` helpers that were removed in Frida 17, causing every consumer (notably [`frida-xamarin-unpin`](https://github.com/GoSecure/frida-xamarin-unpin)) to crash at module-load time with `TypeError: not a function`.
+
+**Credits:** all credit for the original library goes to [@freehuntx](https://github.com/freehuntx) (original author) and [GoSecure](https://github.com/GoSecure) (`extra` branch additions used by the Xamarin tooling). This fork is a small community contribution submitted back upstream as [GoSecure/frida-mono-api#1](https://github.com/GoSecure/frida-mono-api/pull/1) (paired with [GoSecure/frida-xamarin-unpin#19](https://github.com/GoSecure/frida-xamarin-unpin/pull/19)).
+
+---
 
 # frida-mono-api
 This module is meant to be used inside of a frida module.  
