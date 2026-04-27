@@ -795,7 +795,7 @@ Object.keys(MonoApi).map(exportName => {
     MonoApi[exportName] = () => { throw new Error('Export signature missing: ' + exportName) }
   }
   else {
-    const addr = Module.findExportByName(monoModule.name, exportName)
+    const addr = monoModule.findExportByName(exportName)
     MonoApi[exportName] = !addr
       ? () => { throw new Error('Export not found: ' + exportName) }
       : MonoApi[exportName] = new ExNativeFunction(addr, ...MonoApi[exportName])

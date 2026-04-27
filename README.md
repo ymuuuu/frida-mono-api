@@ -1,3 +1,11 @@
+> **Frida 17 compatibility (community contribution)** — this `frida-17` branch ports the
+> `frida-mono-api` runtime detection to Frida 17.x's new `Module` API. The original code
+> calls `Module.findExportByName(...)`, which was removed in Frida 17.0.0 (May 2025).
+> Submitted as a small contribution to the GoSecure tooling that powers
+> [frida-xamarin-unpin](https://github.com/GoSecure/frida-xamarin-unpin). See the upstream
+> [Frida 17.0.0 release notes](https://frida.re/news/2025/05/17/frida-17-0-0-released/) for
+> the full migration guide.
+
 # frida-mono-api
 This module is meant to be used inside of a frida module.  
 An easy injector can be found here: [frida-inject](https://github.com/freehuntx/frida-inject)  

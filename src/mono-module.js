@@ -14,7 +14,7 @@ for (let x of KNOWN_RUNTIMES) {
 
 // Look for a known mono export.
 if (!monoModule) {
-    const monoThreadAttach = Module.findExportByName(null, 'mono_thread_attach')
+    const monoThreadAttach = Module.findGlobalExportByName('mono_thread_attach')
     if (monoThreadAttach) monoModule = Process.findModuleByAddress(monoThreadAttach)
 }
 if (!monoModule) throw new Error('Can\'t find Mono runtime!')
